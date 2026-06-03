@@ -23,4 +23,4 @@ export DB_PASSWORD=ВАШ_ПАРОЛЬ;
 
 4) Открыть в браузере: http://localhost:8080/
 
-![site](https://github.com/MaximSadovskiy/ReactShop/blob/main/photosite.png)
+![site](https://github.com/MaximSadovskiy/ReactShop/blob/main/PhotoSite.png)
