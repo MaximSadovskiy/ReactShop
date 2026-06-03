@@ -13,8 +13,8 @@ CREATE DATABASE Shop;
 export DB_DATABASE=НАЗВАНИЕ_БАЗЫ_ДАННЫХ;
 export DB_USERNAME=ВАШ_ПОЛЬЗОВАТЕЛЬ;
 export DB_PASSWORD=ВАШ_ПАРОЛЬ;
-(В Windows нужно использовать set вместо export)
 ```
+(В Windows нужно использовать set вместо export, а также указанная DB_DATABASE должна уже быть созданной)
 
 3) Запустить программу:
 ```console
