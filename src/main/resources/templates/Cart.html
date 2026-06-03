@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="_csrf" th:content="${_csrf.token}" />
+        <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+        <title>React shop</title>
+
+        <link
+            rel="stylesheet"
+            href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+        />
+        <link rel="stylesheet" th:href="@{'style.css'}" />
+    </head>
+
+    <body>
+        <section id="header">
+            <a href="#"
+                ><img th:src="${'images/logo.png'}" class="logo" alt=""
+            /></a>
+            <div>
+                <ul id="navbar">
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/Blog">Блог</a></li>
+                    <li><a href="/About">О нас</a></li>
+                    <li><a href="/Contact">Контакты</a></li>
+                    <li id="lg-bag">
+                        <a class="active" href="/Cart"
+                            ><i class="far fa-shopping-bag"></i
+                        ></a>
+                    </li>
+                    <a href="#" id="close"><i class="far fa-times"></i></a>
+                </ul>
+            </div>
+            <div id="mobile">
+                <a href="/Cart"><i class="far fa-shopping-bag"></i></a>
+                <i id="bar" class="fas fa-outdent"></i>
+            </div>
+        </section>
+
+        <section id="page-header" class="about-header">
+            <h2>#Корзина</h2>
+            <p>Введите промокод и сэкономьте до 70%!</p>
+        </section>
+
+        <section id="cart" class="section-p1">
+            <table width="100%">
+                <thead>
+                    <tr>
+                        <td>Удалить</td>
+                        <td>Изображение</td>
+                        <td>Продукт</td>
+                        <td>Цена</td>
+                        <td>Количество</td>
+                        <td>Итого</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr
+                        th:each="product : ${productList}"
+                        th:class="cart-row"
+                        th:id="|cart-row-${product.id}|"
+                    >
+                        <td>
+                            <a
+                                href="#"
+                                th:onclick="|deleteProduct('${product.id}')|"
+                                ><i
+                                    class="fas fa-times-circle"
+                                    style="color: black"
+                                ></i
+                            ></a>
+                        </td>
+                        <td><img th:src="${product.icon}" alt="" /></td>
+                        <td th:text="${product.name}">name</td>
+                        <td th:text="${product.price}" class="product-price">
+                            price
+                        </td>
+                        <td>
+                            <label>
+                                <input
+                                    type="number"
+                                    min="1"
+                                    max="99"
+                                    value="1"
+                                    class="quantity-input"
+                                    onchange="updateTotalAmount()"
+                                    oninput="updateTotalAmount()"
+                                />
+                            </label>
+                        </td>
+                        <td th:text="${product.price}" class="row-total">
+                            total price
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="cart-add" class="section-p1">
+            <div class="coupon">
+                <h3>Применить купон</h3>
+                <div>
+                    <input
+                        type="text"
+                        id="cuponMessage"
+                        placeholder="Введите свой купон"
+                    />
+                    <button class="normal" onclick="applyCupon()">
+                        Применить
+                    </button>
+                </div>
+            </div>
+            <div class="subtotal">
+                <h3>Итого по корзине</h3>
+                <table>
+                    <tr>
+                        <td>Цена</td>
+                        <td id="total-amount-value" th:text="${totalAmount}">
+                            0
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Доставка</td>
+                        <td>Бесплатно</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Итого</strong></td>
+                        <td>
+                            <strong
+                                id="total-amount-final"
+                                th:text="${totalAmount}"
+                                >0</strong
+                            >
+                        </td>
+                    </tr>
+                </table>
+                <button class="normal" th:onclick="applyPayment()">
+                    Оплатить
+                </button>
+            </div>
+        </section>
+
+        <footer th:replace="~{fragment :: footer}"></footer>
+
+        <script>
+            function showToast(message, type = "info", duration = 4000) {
+                const toast = document.createElement("div");
+                toast.className = "toast-container";
+                toast.innerText = message;
+
+                document.body.appendChild(toast);
+
+                setTimeout(() => {
+                    if (toast.parentElement) {
+                        toast.classList.add("hide");
+                        setTimeout(() => toast.remove(), 10);
+                    }
+                }, duration);
+            }
+
+            function applyCupon() {
+                const cupon = document.getElementById("cuponMessage");
+                if (cupon.value.length > 0) {
+                    showToast("Купон активирован");
+                } else {
+                    showToast("Пожалуйста введите купон");
+                }
+                cupon.value = "";
+            }
+
+            function updateTotalAmount() {
+                const rows = document.querySelectorAll("#cart tbody tr");
+                let totalAmount = 0;
+
+                rows.forEach((row) => {
+                    const priceElement = row.querySelector(".product-price");
+                    const quantityInput = row.querySelector(".quantity-input");
+                    const totalCell = row.querySelector(".row-total");
+
+                    if (priceElement && quantityInput && totalCell) {
+                        const price = parseFloat(priceElement.textContent) || 0;
+                        const quantity = parseInt(quantityInput.value) || 1;
+                        const rowTotal = price * quantity;
+
+                        totalCell.textContent = rowTotal.toFixed(2);
+                        totalAmount += rowTotal;
+                    }
+                });
+
+                document.getElementById("total-amount-value").textContent =
+                    totalAmount.toFixed(2);
+                document.getElementById("total-amount-final").textContent =
+                    totalAmount.toFixed(2);
+            }
+            function applyPayment() {
+                const csrfToken =
+                    document.querySelector('meta[name="_csrf"]')?.content || "";
+                const rows = document.querySelectorAll(".cart-row"); // Получаем все товары
+
+                if (rows.length === 0) {
+                    showToast("Корзина пуста", "warning");
+                    return;
+                }
+
+                fetch("/cart/apply", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                        "X-CSRF-TOKEN": csrfToken,
+                    },
+                    body: ``,
+                })
+                    .then((response) => response.json())
+                    .then((data) => {
+                        if (data.success) {
+                            rows.forEach((row) => row.remove());
+
+                            updateTotalAmount();
+
+                            showToast(
+                                "Покупка прошла успешно",
+                                "success",
+                                3000,
+                            );
+                        } else {
+                            showToast(data.message, "error", 3000);
+                        }
+                    })
+                    .catch((error) => {
+                        console.error("Error:", error);
+                        showToast("Ошибка при удалении товаров", "error", 3000);
+                    });
+            }
+            function deleteProduct(productId) {
+                const csrfToken =
+                    document.querySelector('meta[name="_csrf"]')?.content || "";
+                const row = document.getElementById(`cart-row-${productId}`);
+                if (!row) {
+                    log.error(`Row ${productId} not found`);
+                    return;
+                }
+
+                fetch("/cart/delete", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                        "X-CSRF-TOKEN": csrfToken,
+                    },
+                    body: `productId=${productId}`,
+                })
+                    .then((response) => response.json())
+                    .then((data) => {
+                        if (data.success) {
+                            row.remove();
+                            updateTotalAmount();
+                            console.log("✓  deleted cart!", "success");
+                        } else {
+                            console.log("✗ " + data.message, "error");
+                        }
+                    })
+                    .catch((error) => {
+                        console.error("Error:", error);
+                    });
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React shop</title>
+
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <link rel="stylesheet" th:href="@{'style.css'}">
+
+</head>
+
+<body>
+
+    <section id="header">
+        <a href="#"><img th:src="${'images/logo.png'}" class="logo" alt=""></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="/">Главная</a></li>
+                <li><a class="active" href="/Blog">Блог</a></li>
+                <li><a href="/About">О нас</a></li>
+                <li><a href="/Contact">Контакты</a></li>
+                <li id="lg-bag"><a href="/Cart"><i class="far fa-shopping-bag"></i></a></li>
+                <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="/Cart"><i class="far fa-shopping-bag"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="page-header" class="blog-header">
+        <h2>#Блог</h2>
+        <p>Ознакомьтесь с примерами использования нашей продукции!</p>
+    </section>
+
+    <section id="blog">
+        <div class="blog-box">
+            <div class="blog-img">
+                <img th:src="${'images/blog/b1.jpg'}" alt="">
+            </div>
+            <div class="blog-details">
+                <h4>Хлопковая толстовка на молнии Jersey</h4>
+                <p>Удобная и стильная толстовка из 100% хлопка с классическим дизайном.
+                    Идеальна для повседневного ношения, прогулок и спортивных занятий...
+                </p>
+            </div>
+            <h1>13/01</h1>
+        </div>
+        <div class="blog-box">
+            <div class="blog-img">
+                <img th:src="${'images/blog/b2.jpg'}" alt="">
+            </div>
+            <div class="blog-details">
+                <h4>Минимализм в современной моде</h4>
+                <p>Откройте секреты создания идеального минималистичного образа. Узнайте, какие базовые вещи
+                    должны быть в гардеробе каждого и как правильно комбинировать простые элементы
+                    для создания стильного и универсального лука...
+                </p>
+            </div>
+            <h1>13/04</h1>
+        </div>
+        <div class="blog-box">
+            <div class="blog-img">
+                <img th:src="${'images/blog/b3.jpg'}" alt="">
+            </div>
+            <div class="blog-details">
+                <h4>Незаменимые вещи скейтборда девочки</h4>
+                <p>Выбираем базовый гардероб для скейтбордистки. Удобные кроссовки, свободные джинсы,
+                    графические футболки и куртки – всё что нужно для стильного и функционального
+                    образа на скейтборде и за его пределами...
+                </p>
+            </div>
+            <h1>12/01</h1>
+        </div>
+        <div class="blog-box">
+            <div class="blog-img">
+                <img th:src="${'images/blog/b4.jpg'}" alt="">
+            </div>
+            <div class="blog-details">
+                <h4>Тренды, вдохновлённые подиумом</h4>
+                <p>Лучшие идеи с модных недель готовы к использованию в повседневной жизни.
+                    От минимализма до ярких цветов, от оверсайз силуэтов до классических форм –
+                    откройте тренды, которые украсят ваш гардероб этого сезона...
+                </p>
+            </div>
+            <h1>16/01</h1>
+        </div>
+        <div class="blog-box">
+            <div class="blog-img">
+                <img th:src="${'images/blog/b6.jpg'}" alt="">
+            </div>
+            <div class="blog-details">
+                <h4>Тренды мужской моды AW26</h4>
+                <p>Лето 2026 предлагает свежие идеи в мужской моде. Объёмные силуэты,
+                    нейтральные цвета, винтажные элементы и экспериментальные комбинации станут
+                    главными тенденциями предстоящего сезона для модного мужчины...
+                </p>
+            </div>
+            <h1>10/03</h1>
+        </div>
+    </section>
+
+    <section id="pagination" class="section-p1">
+        <a href="#">1</a>
+        <a href="#">2</a>
+        <a href="#"><i class="fas fa-long-arrow-alt-right"></i></a>
+    </section>
+
+    <section th:replace="~{fragment :: newsletter}"></section>
+
+    <footer th:replace="~{fragment :: footer}"></footer>
+</body>
+
+</html>

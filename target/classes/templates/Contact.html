@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>React shop</title>
+
+        <link
+            rel="stylesheet"
+            href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+        />
+        <link rel="stylesheet" th:href="@{'style.css'}" />
+    </head>
+
+    <body>
+        <section id="header">
+            <a href="#"
+                ><img th:src="${'images/logo.png'}" class="logo" alt=""
+            /></a>
+            <div>
+                <ul id="navbar">
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/Blog">Блог</a></li>
+                    <li><a href="/About">О нас</a></li>
+                    <li><a class="active" href="/Contact">Контакты</a></li>
+                    <li id="lg-bag">
+                        <a href="/Cart"><i class="far fa-shopping-bag"></i></a>
+                    </li>
+                    <a href="#" id="close"><i class="far fa-times"></i></a>
+                </ul>
+            </div>
+            <div id="mobile">
+                <a href="/Cart"><i class="far fa-shopping-bag"></i></a>
+                <i id="bar" class="fas fa-outdent"></i>
+            </div>
+        </section>
+
+        <section id="page-header" class="about-header">
+            <h2>#Контакты</h2>
+            <p>Напишите нам, мы всегда рады обратной связи!</p>
+        </section>
+
+        <section id="contact-details" class="section-p1">
+            <div class="details">
+                <span>Контакты</span>
+                <h1>Максим Садовский</h1>
+                <div>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <p>ivsumaxim@mail.ru</p>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <p>+7-910-6928622</p>
+                    </li>
+                </div>
+            </div>
+            <div class="map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.708489989267!2d37.60306831583096!3d55.76356599862933!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a46e4a7fbdf%3A0xdba8effc285de820!2z0JHQvtC70YzRiNC-0Lkg0JPQvdC10LfQtNC90LjQutC-0LLRgdC60LjQuSDQv9C10YAuLCA3LCDQnNC-0YHQutCy0LAsIDEyNTAwOQ!5e0!3m2!1sru!2sru!4v1530185880917"
+                    width="600"
+                    height="450"
+                    style="border: 0"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+        </section>
+
+        <section id="form-details">
+            <form action="">
+                <span>Оставьте сообщение</span>
+                <h2>Мы хотим слышать ваш мнение!</h2>
+                <input type="text" placeholder="Ваше Имя" />
+                <input type="text" placeholder="E-mail" />
+                <input type="text" placeholder="Заголовок" />
+                <textarea
+                    name=""
+                    id=""
+                    cols="30"
+                    rows="10"
+                    placeholder="Ваше сообщение"
+                ></textarea>
+                <button class="normal">Отправить</button>
+            </form>
+        </section>
+
+        <section th:replace="~{fragment :: newsletter}"></section>
+
+        <footer th:replace="~{fragment :: footer}"></footer>
+    </body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>ReactShop</title>
+
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+    <link rel="stylesheet" th:href="@{'style.css'}">
+
+</head>
+<body>
+    <section id="header">
+        <a href="#"><img src="images/logo.png" class="logo" alt=""></a>
+        <div>
+            <ul id="navbar">
+                <li><a class="active" href="/">Главная</a></li>
+                <li><a href="/Blog">Блог</a></li>
+                <li><a href="/About">О нас</a></li>
+                <li><a href="/Contact">Контакты</a></li>
+                <li id="lg-bag">
+                    <a href="/Cart">
+                        <i class="far fa-shopping-bag"></i>
+                        <span id="cartSize" class="cart-badge"
+                              th:text="${cartSize}">0</span>
+                    </a>
+                </li>
+                <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="/Cart"><i class="far fa-shopping-bag"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="hero">
+        <h1>React shop</h1>
+        <h2>Выгодные предложения</h2>
+        <p>Экономьте больше с купонами и скидками до 90%!</p>
+    </section>
+
+    <footer th:replace="~{fragment :: features}"></footer>
+
+    <section id="product1" class="section-p1">
+        <h2>Рекомендуемые товары</h2>
+        <p>Летняя коллекция. Новый современный дизайн.</p>
+        <div class="pro-container">
+            <div class="pro" th:each="product : ${products}">
+                <img th:src="${product.icon}" alt="">
+                <div class="des">
+                    <span th:text="${product.brand}">brand</span>
+                    <h5 th:text="${product.name}">Name</h5>
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4 th:text="${product.price + '₽'}">0.00₽</h4>
+                </div>
+                <div class="cart-controls">
+                    <div class="cart-btn"
+                         th:onclick="|addToCart('${cartId}', ${product.id}, 1, this)|">
+                        <i th:class="${#lists.contains(cartItems, product.id)} ? 'fas fa-times-circle cart' : 'fas fa-shopping-cart cart'"
+                           th:style="${#lists.contains(cartItems, product.id)} ? 'background-color: #bb0000;' : '#e8f6ea'"
+                        ></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="banner3">
+        <div class="banner-box">
+            <h2>СЕЗОННАЯ РАСПРОДАЖА</h2>
+            <h3>Зимняя коллекция - скидка 50%</h3>
+        </div>
+        <div class="banner-box">
+            <h2>НОВАЯ КОЛЛЕКЦИЯ <ПУХОВИКОВ></ПУХОВИКОВ></h2>
+            <h3>Весна/Лето 2026</h3>
+        </div>
+        <div class="banner-box">
+            <h2>ФУТБОЛКИ</h2>
+            <h3>Модные принты</h3>
+        </div>
+    </section>
+
+    <section th:replace="~{fragment :: newsletter}"></section>
+
+    <footer th:replace="~{fragment :: footer}"></footer>
+
+    <script>
+        function addToCart(cartId, productId, price, button) {
+            const csrfToken = document.querySelector('meta[name="_csrf"]')?.content || '';
+            const item = button.children[0];
+            const isAlreadyAdded = item.className === "fas fa-times-circle cart";
+            const fetchRequest = isAlreadyAdded ? '/cart/delete' : '/cart/add'
+
+            fetch(fetchRequest, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: `cartId=${cartId}&productId=${productId}&quantity=1`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    //showNotification('✓ ' + productName + ' added to cart!', 'success');
+                    console.log('✓  added to cart!', 'success');
+                    updateCartCount(data.cartSize);
+                    if (isAlreadyAdded) {
+                        item.className = 'fas fa-shopping-cart cart';
+                        item.style.backgroundColor = "#e8f6ea";
+                    } else {
+                        item.className = 'fas fa-times-circle cart';
+                        item.style.backgroundColor = "#bb0000";
+                    }
+                } else {
+                    //showNotification('✗ ' + data.message, 'error');
+                    console.error('✗ ' + data.message, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                //showNotification('Error adding item to cart', 'error');
+            });
+        }
+        function updateCartCount(cartSize) {
+            document.getElementById("cartSize").innerText = cartSize;
+        }
+    </script>
+</body>
+</html>

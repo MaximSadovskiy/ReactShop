@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Users</title>
+    <link rel="stylesheet" th:href="@{'style.css'"/>
+</head>
+<body>
+<main>
+    <h1>Users</h1>
+
+    <div th:if="${#lists.isEmpty(users)}">
+        <p>No users found.</p>
+    </div>
+
+    <table th:if="${!#lists.isEmpty(users)}">
+        <thead>
+        <tr><th>ID</th><th>First</th><th>Last</th><th>Email</th><th>Active</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.firstName}">John</td>
+            <td th:text="${u.lastName}">Doe</td>
+            <td><a th:href="'mailto:' + ${u.email}" th:text="${u.email}">john@example.com</a></td>
+<!--            <td th:text="${u.active} ? 'Yes' : 'No'">Yes</td>-->
+            <td>
+                <a th:href="@{|/users/${u.id}|}">View</a>
+                <a th:href="@{|/users/${u.id}/edit|}">Edit</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/users/new}">Create new user</a>
+</main>
+</body>
+</html>

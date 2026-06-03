@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <section th:fragment="newsletter" id="newsletter" class="section-p1 section-m1">
+        <div class="newstext">
+            <h4>Подпишитесь на рассылку</h4>
+            <p>Получайте уведомления по электронной почте о наших новинках и <span>специальных предложениях.</span></p>
+        </div>
+        <div class="form">
+            <input type="text" placeholder="Ваша почта">
+            <button class="normal">Подписаться</button>
+        </div>
+    </section>
+
+
+    <section th:fragment="features" id="feature" class="section-p1">
+        <div class="fe-box">
+            <img src="images/features/f1.png" alt="">
+            <h6>Бесплатная доставка</h6>
+        </div>
+        <div class="fe-box">
+            <img src="images/features/f2.png" alt="">
+            <h6>Онлайн Заказ</h6>
+        </div>
+        <div class="fe-box">
+            <img src="images/features/f3.png" alt="">
+            <h6>Экономия Средств</h6>
+        </div>
+        <div class="fe-box">
+            <img src="images/features/f4.png" alt="">
+            <h6>Акции</h6>
+        </div>
+        <div class="fe-box">
+            <img src="images/features/f5.png" alt="">
+            <h6>Большой Ассортимент</h6>
+        </div>
+        <div class="fe-box">
+            <img src="images/features/f6.png" alt="">
+            <h6>24/7 Поддержка</h6>
+        </div>
+    </section>
+
+    <footer th:fragment="footer" class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="">
+            <h4>Контакты</h4>
+            <p><strong>Адресс:</strong> Москва, ул. Вавилова 19 - 117312</p>
+            <p><strong>Телефон:</strong> +7-321-4655990</p>
+            <p><strong>Часы работы:</strong> 10:00 - 18:00, Пон - Суб</p>
+            <div class="follow">
+                <h4>Подпишитесь на нас:</h4>
+                <div class="icon">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-pinterest-p"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4>Компания</h4>
+            <a href="/About">О нас</a>
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Условия и положения</a>
+        </div>
+        <div class="col">
+            <h4>Мой Аккаунт</h4>
+            <a href="#">Войти</a>
+            <a href="/Cart">Корзина</a>
+            <a href="#">Помощь</a>
+        </div>
+        <div class="col install">
+            <h4>Установить приложение</h4>
+            <p>App Store или Google Play</p>
+            <div class="row">
+                <img src="images/pay/app.jpg" alt="">
+                <img src="images/pay/play.jpg" alt="">
+            </div>
+            <p>Защищенный Платежный</p>
+            <img src="images/pay/pay.png" alt="">
+        </div>
+        <div class="copyright">
+            <p>Создан Садовским Максимом | &#169; 2026</p>
+        </div>
+    </footer>
+</body>
+</html>

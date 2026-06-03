@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>e-commerce website</title>
+
+        <link
+            rel="stylesheet"
+            href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+        />
+        <link rel="stylesheet" th:href="@{'style.css'}" />
+    </head>
+
+    <body>
+        <section id="header">
+            <a href="#"
+                ><img th:src="${'images/logo.png'}" class="logo" alt=""
+            /></a>
+            <div>
+                <ul id="navbar">
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/Blog">Блог</a></li>
+                    <li><a class="active" href="/About">О нас</a></li>
+                    <li><a href="/Contact">Контакты</a></li>
+                    <li id="lg-bag">
+                        <a href="/Cart">
+                            <i class="far fa-shopping-bag"></i>
+                            <span
+                                id="cartSize"
+                                class="cart-badge"
+                                th:text="${cartSize}"
+                                >0</span
+                            >
+                        </a>
+                    </li>
+                    <a href="#" id="close"><i class="far fa-times"></i></a>
+                </ul>
+            </div>
+            <div id="mobile">
+                <a href="/Cart"><i class="far fa-shopping-bag"></i></a>
+                <i id="bar" class="fas fa-outdent"></i>
+            </div>
+        </section>
+
+        <section id="page-header" class="about-header">
+            <h2>#Знай</h2>
+            <p>Lorem ipsusm dolor sit amet, consectelur</p>
+        </section>
+
+        <section id="about-head" class="section-p1">
+            <img src="images/about/a6.jpg" alt="" />
+            <div>
+                <h2>Кто мы?</h2>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit,
+                    sed do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Duis autterirure dolor in reprehenderit in voluptate velit
+                    esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
+                    occaecat cupidatat non proident, sunt in culpa qui officia
+                    deserunt mollit anim id est laborum.
+                </p>
+                <abbr title=""
+                    >Создавайте потрясающие изображения с любым уровнем
+                    контроля, который вам нравится, благодаря выбору между
+                    базовым и творческим режимами.
+                </abbr>
+                <br /><br />
+                <marquee bgcolor="#ccc" loop="-1" scrollamount="5" width="100%">
+                    Создавайте потрясающие изображения с любым уровнем контроля,
+                    который вам нравится, благодаря выбору между базовым и
+                    творческим режимами.
+                </marquee>
+            </div>
+        </section>
+
+        <section id="about-app" class="section-p1">
+            <h1>Скачать наше <a href="#">Приложение</a></h1>
+            <div class="video">
+                <video
+                    autoplay
+                    muted
+                    loop
+                    th:src="${'images/about/1.mp4'}"
+                ></video>
+            </div>
+        </section>
+
+        <footer th:replace="~{fragment :: features}"></footer>
+
+        <section th:replace="~{fragment :: newsletter}"></section>
+
+        <footer th:replace="~{fragment :: footer}"></footer>
+    </body>
+</html>
